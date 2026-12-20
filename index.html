@@ -18,20 +18,32 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            background-color: #050812;
-            background-image: 
-                radial-gradient(circle at 50% 10%, #151f38 0%, #050812 70%),
-                radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-            background-size: 100% 100%, 45px 45px;
+            background: linear-gradient(135deg, #070c18 0%, #111a30 50%, #1c1626 100%);
             color: #ffffff;
-            padding: 60px 20px 40px 20px;
+            padding: 70px 20px 40px 20px;
             position: relative;
             overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        /* Yulduzli effekt */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 36px 36px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 48px;
+            margin-bottom: 45px;
             position: relative;
             z-index: 2;
         }
@@ -42,7 +54,7 @@
             letter-spacing: 0.5px;
             margin-bottom: 12px;
             color: #ffffff;
-            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         }
 
         .divider {
@@ -50,7 +62,8 @@
             align-items: center;
             justify-content: center;
             color: #ffffff;
-            opacity: 0.85;
+            opacity: 0.8;
+            margin-top: 6px;
         }
 
         .links-container {
@@ -75,25 +88,25 @@
             border-radius: 9999px;
             color: #ffffff;
             text-decoration: none;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.3s ease;
             box-shadow: 
-                0 8px 32px rgba(0, 0, 0, 0.4),
+                0 4px 20px rgba(0, 0, 0, 0.3),
                 inset 0 1px 1px rgba(255, 255, 255, 0.15);
         }
 
         .link-btn:hover {
-            background: rgba(255, 255, 255, 0.09);
+            background: rgba(255, 255, 255, 0.08);
             border-color: rgba(255, 255, 255, 0.28);
-            transform: scale(1.02);
+            transform: translateY(-2px);
             box-shadow: 
-                0 12px 40px rgba(0, 0, 0, 0.5),
+                0 8px 30px rgba(0, 0, 0, 0.45),
                 inset 0 1px 2px rgba(255, 255, 255, 0.25);
         }
 
         .link-left {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
         }
 
         .icon-box {
@@ -103,34 +116,36 @@
             align-items: center;
             justify-content: center;
             color: #ffffff;
+            font-size: 16px;
         }
 
         .link-info {
             display: flex;
-            align-items: center;
-            gap: 10px;
+            flex-direction: column;
+            align-items: flex-start;
         }
 
         .link-title {
             font-size: 15px;
-            font-weight: 500;
+            font-weight: 400;
         }
 
         .link-sub {
-            font-size: 13px;
-            color: #9ca3af;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
         }
 
         .arrow {
-            width: 26px;
-            height: 26px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 12px;
-            color: #e5e7eb;
+            color: #e2e8f0;
             transition: all 0.3s ease;
         }
 
@@ -141,9 +156,9 @@
 
         .footer {
             margin-top: auto;
-            padding-top: 80px;
-            font-size: 13px;
-            color: #9ca3af;
+            padding-top: 70px;
+            font-size: 12px;
+            color: #94a3b8;
             letter-spacing: 0.5px;
             position: relative;
             z-index: 2;
@@ -152,7 +167,7 @@
             gap: 10px;
         }
 
-        /* Tog' qatlami */
+        /* Tog' silueti grafikasi */
         .mountain-svg {
             position: fixed;
             bottom: 0;
@@ -160,7 +175,7 @@
             transform: translateX(-50%);
             width: 100%;
             max-width: 1400px;
-            height: 240px;
+            height: 280px;
             pointer-events: none;
             z-index: 1;
         }
@@ -171,8 +186,8 @@
     <div class="header">
         <h1>Xasan Suyunov</h1>
         <div class="divider">
-            <svg width="28" height="20" viewBox="0 0 24 16" fill="currentColor">
-                <path d="M12 2L2 14H22L12 2ZM6.5 14L12 7L17.5 14H6.5Z"/>
+            <svg width="24" height="14" viewBox="0 0 24 14" fill="currentColor">
+                <path d="M12 1.5L2 13.5H22L12 1.5Z"/>
             </svg>
         </div>
     </div>
@@ -213,7 +228,7 @@
         <a href="sms:+998945239453" class="link-btn">
             <span class="link-left">
                 <span class="icon-box">💬</span>
-                <span class="link-title">SMS yozish</span>
+                <span class="link-title">SMS yuborish</span>
             </span>
             <span class="arrow">→</span>
         </a>
@@ -225,8 +240,8 @@
             </span>
             <div class="link-info">
                 <span class="link-sub">+998945239453</span>
-                <span class="arrow">→</span>
             </div>
+            <span class="arrow">→</span>
         </a>
 
         <a href="#" class="link-btn">
@@ -236,26 +251,26 @@
             </span>
             <div class="link-info">
                 <span class="link-sub">Qashqadaryo viloyati, Qarshi</span>
-                <span class="arrow">→</span>
             </div>
+            <span class="arrow">→</span>
         </a>
     </div>
 
     <div class="footer">
-        <span>© 2026 Xasan Suyunov</span>
+        <span>© Xasan Suyunov</span>
         <span>•</span>
         <span>Portfolio</span>
     </div>
 
     <svg class="mountain-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
         <defs>
-            <linearGradient id="mountain-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#090e1a" stop-opacity="0" />
-                <stop offset="60%" stop-color="#0b1324" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#04070e" stop-opacity="1" />
+            <linearGradient id="m-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#050812" stop-opacity="0" />
+                <stop offset="60%" stop-color="#0b1220" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#05080e" stop-opacity="1" />
             </linearGradient>
         </defs>
-        <path fill="url(#mountain-grad)" d="M0,192L48,186.7C96,181,192,171,288,186.7C384,203,480,245,576,245.3C672,245,768,203,864,197.3C960,192,1056,224,1152,229.3C1248,320,1056,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+        <path fill="url(#m-grad)" d="M0,192L48,186.7C96,181,192,171,288,186.7C384,203,480,245,576,245.3C672,245,768,203,864,197.3C960,192,1056,224,1152,229.3C1248,320,1056,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"/>
     </svg>
 
 </body>
