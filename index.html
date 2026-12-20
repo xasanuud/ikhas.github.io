@@ -1,34 +1,262 @@
-<div class="links-list">
-        <details class="details-box">
-            <summary>Telegram</summary>
-            <a href="https://t.me/arobii" class="link-content">@arobii</a>
-        </details>
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xasan Suyunov — Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
 
-        <details class="details-box">
-            <summary>Instagram</summary>
-            <a href="https://instagram.com/xasan.suyunv" class="link-content">@xasan.suyunv</a>
-        </details>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(180deg, #060913 0%, #111b33 50%, #1a1622 100%);
+            color: #ffffff;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
 
-        <details class="details-box">
-            <summary>GitHub</summary>
-            <a href="https://github.com/xasanuud" class="link-content">@xasanuud</a>
-        </details>
+        /* Yulduzli effekt */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(white 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
 
-        <details class="details-box">
-            <summary>WhatsApp</summary>
-            <a href="https://wa.me/998945239453" class="link-content">+998 94 523 94 53</a>
-        </details>
+        /* Pastgi tog'lar silueti */
+        .mountains {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(to top, #06080e 0%, rgba(6, 8, 14, 0.4) 60%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-        <details class="details-box">
-            <summary>SMS yozish</summary>
-            <a href="sms:+998945239453" class="link-content">+998 94 523 94 53</a>
-        </details>
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
 
-        <details class="details-box">
-            <summary>Qo‘ng‘iroq qilish</summary>
-            <a href="tel:+998945239453" class="link-content">+998 94 523 94 53</a>
-        </details>
+        h1 {
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: #bdc5d6;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            width: 50px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .links-container {
+            width: 100%;
+            max-width: 460px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .link-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .icon-box {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        .link-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .link-title {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .link-sub {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+
+        .arrow {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .link-btn:hover .arrow {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .footer {
+            margin-top: 50px;
+            font-size: 13px;
+            color: #8892a6;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Xasan Suyunov</h1>
+        <div class="divider">⛰️</div>
     </div>
 
-    <div class="footer">&copy; 2026 Xasan Suyunov</div>
-</div>
+    <div class="links-container">
+        <a href="https://t.me/arobii" class="link-btn">
+            <span class="link-left">
+                <span class="icon-box">✈️</span>
+                <span class="link-title">Telegram kanalim</span>
+            </span>
+            <span class="arrow">→</span>
+        </a>
+
+        <a href="https://instagram.com/xasan.suyunv" class="link-btn">
+            <span class="link-left">
+                <span class="icon-box">📸</span>
+                <span class="link-title">Instagram</span>
+            </span>
+            <span class="arrow">→</span>
+        </a>
+
+        <a href="https://github.com/xasanuud" class="link-btn">
+            <span class="link-left">
+                <span class="icon-box">💻</span>
+                <span class="link-title">GitHub profilim</span>
+            </span>
+            <span class="arrow">→</span>
+        </a>
+
+        <a href="https://wa.me/998945239453" class="link-btn">
+            <span class="link-left">
+                <span class="icon-box">💬</span>
+                <span class="link-title">WhatsApp orqali yozish</span>
+            </span>
+            <span class="arrow">→</span>
+        </a>
+
+        <a href="sms:+998945239453" class="link-btn">
+            <span class="link-left">
+                <span class="icon-box">💬</span>
+                <span class="link-title">SMS yuborish</span>
+            </span>
+            <span class="arrow">→</span>
+        </a>
+
+        <a href="tel:+998945239453" class="link-btn">
+            <span class="link-left">
+                <span class="icon-box">📞</span>
+                <span class="link-title">Qo‘ng‘iroq qilish</span>
+            </span>
+            <div class="link-info">
+                <span class="link-sub">+998945239453</span>
+            </div>
+            <span class="arrow">→</span>
+        </a>
+
+        <a href="#" class="link-btn">
+            <span class="link-left">
+                <span class="icon-box">📍</span>
+                <span class="link-title">Joylashuv</span>
+            </span>
+            <div class="link-info">
+                <span class="link-sub">Qashqadaryo viloyati, Qarshi</span>
+            </div>
+            <span class="arrow">→</span>
+        </a>
+    </div>
+
+    <div class="footer">
+        <span>© Xasan Suyunov</span>
+        <span>•</span>
+        <span>Portfolio</span>
+    </div>
+
+    <div class="mountains">
+        <!-- Tog'lar foni -->
+    </div>
+
+</body>
+</html>
