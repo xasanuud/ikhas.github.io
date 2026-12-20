@@ -17,55 +17,57 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            background: linear-gradient(180deg, #070a14 0%, #101932 50%, #1c1826 100%);
+            justify-content: flex-start;
+            background: radial-gradient(circle at 50% 20%, #0c1427 0%, #060913 60%, #000000 100%);
+            background-image: 
+                radial-gradient(ellipse at 50% 20%, rgba(200, 220, 255, 0.15) 0%, transparent 70%),
+                radial-gradient(white 1px, transparent 1px),
+                radial-gradient(white 1.5px, transparent 1.5px);
+            background-size: 100% 100%, 50px 50px, 80px 80px;
+            background-position: 0 0, 10px 10px, 40px 40px;
             color: #ffffff;
-            padding: 24px 20px;
+            padding: 60px 20px 40px 20px;
             position: relative;
             overflow-x: hidden;
         }
 
-        /* Yulduzli effekt */
-        body::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
-        }
-
         .header {
             text-align: center;
-            margin-bottom: 36px;
+            margin-bottom: 50px;
             position: relative;
             z-index: 2;
         }
 
         h1 {
-            font-size: 28px;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            margin-bottom: 8px;
+            font-size: 38px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
 
         .divider {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            margin-top: 6px;
+            gap: 15px;
+            color: #bdc5d6;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
         }
 
         .links-container {
             width: 100%;
-            max-width: 440px;
+            max-width: 480px;
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 14px;
             position: relative;
             z-index: 2;
         }
@@ -74,26 +76,33 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 16px 20px;
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 9999px;
             color: #ffffff;
             text-decoration: none;
-            transition: all 0.25s ease;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
         }
 
         .link-btn:hover {
-            background: rgba(255, 255, 255, 0.09);
-            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.4),
+                inset 0 1px 2px rgba(255, 255, 255, 0.2);
         }
 
         .link-left {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 18px;
         }
 
         .icon-box {
@@ -102,30 +111,81 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
-        }
-
-        .link-title {
-            font-size: 15px;
-            font-weight: 400;
+            color: #ffffff;
         }
 
         .link-info {
-            color: #9ca3af;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .link-title {
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .link-sub {
             font-size: 13px;
+            color: #8c98ad;
+            margin-top: 2px;
         }
 
         .arrow {
-            color: #6b7280;
-            font-size: 14px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #a0aec0;
+            transition: all 0.3s ease;
+        }
+
+        .link-btn:hover .arrow {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
         }
 
         .footer {
-            margin-top: 48px;
-            font-size: 12px;
-            color: #6b7280;
+            margin-top: auto;
+            padding-top: 60px;
+            font-size: 13px;
+            color: #718096;
+            letter-spacing: 0.5px;
             position: relative;
             z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mountains-bg {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 350px;
+            background: 
+                linear-gradient(to top, #010408 0%, rgba(1, 4, 8, 0.8) 40%, transparent 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* SVG Tog' qatlami */
+        .mountain-svg {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1400px;
+            height: 280px;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.85;
         }
     </style>
 </head>
@@ -133,7 +193,11 @@
 
     <div class="header">
         <h1>Xasan Suyunov</h1>
-        <div class="divider">⛰️</div>
+        <div class="divider">
+            <svg width="24" height="16" viewBox="0 0 24 16" fill="currentColor">
+                <path d="M12 2L2 14H22L12 2ZM6.5 14L12 7L17.5 14H6.5Z"/>
+            </svg>
+        </div>
     </div>
 
     <div class="links-container">
@@ -182,7 +246,9 @@
                 <span class="icon-box">📞</span>
                 <span class="link-title">Qo‘ng‘iroq qilish</span>
             </span>
-            <span class="link-info">+998945239453</span>
+            <div class="link-info">
+                <span class="link-sub">+998945239453</span>
+            </div>
             <span class="arrow">→</span>
         </a>
 
@@ -191,14 +257,25 @@
                 <span class="icon-box">📍</span>
                 <span class="link-title">Joylashuv</span>
             </span>
-            <span class="link-info">Qashqadaryo viloyati, Qarshi</span>
+            <div class="link-info">
+                <span class="link-sub">Qashqadaryo viloyati, Qarshi</span>
+            </div>
             <span class="arrow">→</span>
         </a>
     </div>
 
     <div class="footer">
-        © 2026 Xasan Suyunov
+        <span>© Xasan Suyunov</span>
+        <span>•</span>
+        <span>Portfolio</span>
     </div>
+
+    <div class="mountains-bg"></div>
+
+    <svg class="mountain-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path fill="#060913" fill-opacity="1" d="M0,192L48,186.7C96,181,192,171,288,186.7C384,203,480,245,576,245.3C672,245,768,203,864,197.3C960,192,1056,224,1152,229.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        <path fill="#0a0f1d" fill-opacity="0.8" d="M0,256L80,250.7C160,245,320,235,480,218.7C640,203,800,181,960,192C1120,203,1280,245,1360,266.7L1440,288L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+    </svg>
 
 </body>
 </html>
