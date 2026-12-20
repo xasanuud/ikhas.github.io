@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xasan Suyunov — Portfolio</title>
+    <title>Xasan Suyunov</title>
     <style>
         * {
             margin: 0;
@@ -18,9 +18,9 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(180deg, #060913 0%, #111b33 50%, #1a1622 100%);
+            background: linear-gradient(180deg, #070a14 0%, #101932 50%, #1c1826 100%);
             color: #ffffff;
-            padding: 20px;
+            padding: 24px 20px;
             position: relative;
             overflow-x: hidden;
         }
@@ -33,62 +33,39 @@
             left: 0;
             right: 0;
             bottom: 0;
-            background-image: radial-gradient(white 1px, transparent 1px);
-            background-size: 50px 50px;
-            opacity: 0.3;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+            background-size: 40px 40px;
             pointer-events: none;
-        }
-
-        /* Pastgi tog'lar silueti */
-        .mountains {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(to top, #06080e 0%, rgba(6, 8, 14, 0.4) 60%, transparent 100%);
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            pointer-events: none;
-            z-index: 1;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 36px;
             position: relative;
             z-index: 2;
         }
 
         h1 {
-            font-size: 32px;
-            font-weight: 400;
-            letter-spacing: 0.5px;
-            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 8px;
         }
 
         .divider {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            color: #bdc5d6;
-        }
-
-        .divider::before, .divider::after {
-            content: "";
-            width: 50px;
-            height: 1px;
-            background: rgba(255, 255, 255, 0.2);
+            gap: 8px;
+            margin-top: 6px;
         }
 
         .links-container {
             width: 100%;
-            max-width: 460px;
+            max-width: 440px;
             display: flex;
             flex-direction: column;
-            gap: 14px;
+            gap: 12px;
             position: relative;
             z-index: 2;
         }
@@ -97,83 +74,58 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 18px 24px;
-            background: rgba(255, 255, 255, 0.05);
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.04);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 9999px;
             color: #ffffff;
             text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.25s ease;
         }
 
         .link-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.18);
         }
 
         .link-left {
             display: flex;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
         }
 
         .icon-box {
-            width: 28px;
-            height: 28px;
+            width: 24px;
+            height: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #ffffff;
-        }
-
-        .link-info {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+            font-size: 16px;
         }
 
         .link-title {
             font-size: 15px;
-            font-weight: 500;
+            font-weight: 400;
         }
 
-        .link-sub {
-            font-size: 12px;
-            color: #94a3b8;
-            margin-top: 2px;
+        .link-info {
+            color: #9ca3af;
+            font-size: 13px;
         }
 
         .arrow {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: #6b7280;
             font-size: 14px;
-            transition: background 0.3s ease;
-        }
-
-        .link-btn:hover .arrow {
-            background: rgba(255, 255, 255, 0.2);
         }
 
         .footer {
-            margin-top: 50px;
-            font-size: 13px;
-            color: #8892a6;
-            letter-spacing: 0.5px;
+            margin-top: 48px;
+            font-size: 12px;
+            color: #6b7280;
             position: relative;
             z-index: 2;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
     </style>
 </head>
@@ -220,7 +172,7 @@
         <a href="sms:+998945239453" class="link-btn">
             <span class="link-left">
                 <span class="icon-box">💬</span>
-                <span class="link-title">SMS yuborish</span>
+                <span class="link-title">SMS yozish</span>
             </span>
             <span class="arrow">→</span>
         </a>
@@ -230,9 +182,7 @@
                 <span class="icon-box">📞</span>
                 <span class="link-title">Qo‘ng‘iroq qilish</span>
             </span>
-            <div class="link-info">
-                <span class="link-sub">+998945239453</span>
-            </div>
+            <span class="link-info">+998945239453</span>
             <span class="arrow">→</span>
         </a>
 
@@ -241,21 +191,13 @@
                 <span class="icon-box">📍</span>
                 <span class="link-title">Joylashuv</span>
             </span>
-            <div class="link-info">
-                <span class="link-sub">Qashqadaryo viloyati, Qarshi</span>
-            </div>
+            <span class="link-info">Qashqadaryo viloyati, Qarshi</span>
             <span class="arrow">→</span>
         </a>
     </div>
 
     <div class="footer">
-        <span>© Xasan Suyunov</span>
-        <span>•</span>
-        <span>Portfolio</span>
-    </div>
-
-    <div class="mountains">
-        <!-- Tog'lar foni -->
+        © 2026 Xasan Suyunov
     </div>
 
 </body>
