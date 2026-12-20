@@ -18,15 +18,15 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            background: radial-gradient(circle at 50% 20%, #0c1427 0%, #060913 60%, #000000 100%);
+            background: linear-gradient(135deg, #090e1a 0%, #151e33 50%, #201a2b 100%);
             background-image: 
-                radial-gradient(ellipse at 50% 20%, rgba(200, 220, 255, 0.15) 0%, transparent 70%),
+                radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.08) 0%, transparent 60%),
                 radial-gradient(white 1px, transparent 1px),
-                radial-gradient(white 1.5px, transparent 1.5px);
-            background-size: 100% 100%, 50px 50px, 80px 80px;
-            background-position: 0 0, 10px 10px, 40px 40px;
+                radial-gradient(white 1px, transparent 1px);
+            background-size: 100% 100%, 60px 60px, 90px 90px;
+            background-position: 0 0, 0 0, 30px 45px;
             color: #ffffff;
-            padding: 60px 20px 40px 20px;
+            padding: 85px 20px 40px 20px;
             position: relative;
             overflow-x: hidden;
         }
@@ -39,27 +39,20 @@
         }
 
         h1 {
-            font-size: 38px;
-            font-weight: 300;
-            letter-spacing: 0.5px;
-            margin-bottom: 12px;
+            font-size: 34px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            margin-bottom: 15px;
             color: #ffffff;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         }
 
         .divider {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
-            color: #bdc5d6;
-        }
-
-        .divider::before, .divider::after {
-            content: "";
-            width: 80px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4));
+            color: #ffffff;
+            opacity: 0.9;
         }
 
         .links-container {
@@ -78,25 +71,25 @@
             justify-content: space-between;
             padding: 16px 24px;
             background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 9999px;
             color: #ffffff;
             text-decoration: none;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic index(0.16, 1, 0.3, 1);
             box-shadow: 
-                0 4px 15px rgba(0, 0, 0, 0.3),
+                0 8px 32px rgba(0, 0, 0, 0.35),
                 inset 0 1px 1px rgba(255, 255, 255, 0.15);
         }
 
         .link-btn:hover {
             background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.28);
+            transform: scale(1.02);
             box-shadow: 
-                0 6px 20px rgba(0, 0, 0, 0.4),
-                inset 0 1px 2px rgba(255, 255, 255, 0.2);
+                0 12px 40px rgba(0, 0, 0, 0.45),
+                inset 0 1px 2px rgba(255, 255, 255, 0.25);
         }
 
         .link-left {
@@ -116,65 +109,52 @@
 
         .link-info {
             display: flex;
-            flex-direction: column;
-            align-items: flex-start;
+            align-items: center;
+            gap: 10px;
         }
 
         .link-title {
-            font-size: 16px;
-            font-weight: 400;
+            font-size: 15px;
+            font-weight: 500;
         }
 
         .link-sub {
             font-size: 13px;
-            color: #8c98ad;
-            margin-top: 2px;
+            color: #9ca3af;
         }
 
         .arrow {
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.08);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 12px;
-            color: #a0aec0;
+            color: #e5e7eb;
             transition: all 0.3s ease;
         }
 
         .link-btn:hover .arrow {
-            background: rgba(255, 255, 255, 0.15);
-            color: #ffffff;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(2px);
         }
 
         .footer {
             margin-top: auto;
-            padding-top: 60px;
+            padding-top: 80px;
             font-size: 13px;
-            color: #718096;
+            color: #9ca3af;
             letter-spacing: 0.5px;
             position: relative;
             z-index: 2;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
-        .mountains-bg {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 350px;
-            background: 
-                linear-gradient(to top, #010408 0%, rgba(1, 4, 8, 0.8) 40%, transparent 100%);
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        /* SVG Tog' qatlami */
+        /* Tog' qatlami */
         .mountain-svg {
             position: fixed;
             bottom: 0;
@@ -182,10 +162,9 @@
             transform: translateX(-50%);
             width: 100%;
             max-width: 1400px;
-            height: 280px;
+            height: 320px;
             pointer-events: none;
             z-index: 1;
-            opacity: 0.85;
         }
     </style>
 </head>
@@ -194,7 +173,7 @@
     <div class="header">
         <h1>Xasan Suyunov</h1>
         <div class="divider">
-            <svg width="24" height="16" viewBox="0 0 24 16" fill="currentColor">
+            <svg width="28" height="20" viewBox="0 0 24 16" fill="currentColor">
                 <path d="M12 2L2 14H22L12 2ZM6.5 14L12 7L17.5 14H6.5Z"/>
             </svg>
         </div>
@@ -248,8 +227,8 @@
             </span>
             <div class="link-info">
                 <span class="link-sub">+998945239453</span>
+                <span class="arrow">→</span>
             </div>
-            <span class="arrow">→</span>
         </a>
 
         <a href="#" class="link-btn">
@@ -259,22 +238,26 @@
             </span>
             <div class="link-info">
                 <span class="link-sub">Qashqadaryo viloyati, Qarshi</span>
+                <span class="arrow">→</span>
             </div>
-            <span class="arrow">→</span>
         </a>
     </div>
 
     <div class="footer">
-        <span>© Xasan Suyunov</span>
+        <span>© 2026 Xasan Suyunov</span>
         <span>•</span>
         <span>Portfolio</span>
     </div>
 
-    <div class="mountains-bg"></div>
-
     <svg class="mountain-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-        <path fill="#060913" fill-opacity="1" d="M0,192L48,186.7C96,181,192,171,288,186.7C384,203,480,245,576,245.3C672,245,768,203,864,197.3C960,192,1056,224,1152,229.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-        <path fill="#0a0f1d" fill-opacity="0.8" d="M0,256L80,250.7C160,245,320,235,480,218.7C640,203,800,181,960,192C1120,203,1280,245,1360,266.7L1440,288L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+        <defs>
+            <linearGradient id="mountain-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#090e1a" stop-opacity="0" />
+                <stop offset="50%" stop-color="#0f1626" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#050812" stop-opacity="1" />
+            </linearGradient>
+        </defs>
+        <path fill="url(#mountain-grad)" d="M0,192L48,186.7C96,181,192,171,288,186.7C384,203,480,245,576,245.3C672,245,768,203,864,197.3C960,192,1056,224,1152,229.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
     </svg>
 
 </body>
