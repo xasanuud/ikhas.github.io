@@ -18,27 +18,15 @@
             flex-direction: column;
             align-items: center;
             justify-content: flex-start;
-            background: linear-gradient(135deg, #070c18 0%, #111a30 50%, #1c1626 100%);
+            background-color: #060911;
+            background-image: 
+                radial-gradient(circle at 50% 15%, #151e36 0%, #060911 75%),
+                radial-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+            background-size: 100% 100%, 40px 40px;
             color: #ffffff;
-            padding: 70px 20px 40px 20px;
+            padding: 70px 20px 120px 20px;
             position: relative;
             overflow-x: hidden;
-            background-attachment: fixed;
-        }
-
-        /* Yulduzli effekt */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: radial-gradient(white 1px, transparent 1px);
-            background-size: 36px 36px;
-            opacity: 0.3;
-            pointer-events: none;
-            z-index: 1;
         }
 
         .header {
@@ -50,11 +38,11 @@
 
         h1 {
             font-size: 34px;
-            font-weight: 300;
+            font-weight: 400;
             letter-spacing: 0.5px;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
             color: #ffffff;
-            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
         }
 
         .divider {
@@ -62,13 +50,12 @@
             align-items: center;
             justify-content: center;
             color: #ffffff;
-            opacity: 0.8;
-            margin-top: 6px;
+            opacity: 0.85;
         }
 
         .links-container {
             width: 100%;
-            max-width: 480px;
+            max-width: 460px;
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -90,16 +77,16 @@
             text-decoration: none;
             transition: all 0.3s ease;
             box-shadow: 
-                0 4px 20px rgba(0, 0, 0, 0.3),
+                0 8px 32px rgba(0, 0, 0, 0.4),
                 inset 0 1px 1px rgba(255, 255, 255, 0.15);
         }
 
         .link-btn:hover {
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.09);
             border-color: rgba(255, 255, 255, 0.28);
             transform: translateY(-2px);
             box-shadow: 
-                0 8px 30px rgba(0, 0, 0, 0.45),
+                0 12px 40px rgba(0, 0, 0, 0.5),
                 inset 0 1px 2px rgba(255, 255, 255, 0.25);
         }
 
@@ -156,7 +143,7 @@
 
         .footer {
             margin-top: auto;
-            padding-top: 70px;
+            padding-top: 50px;
             font-size: 12px;
             color: #94a3b8;
             letter-spacing: 0.5px;
@@ -167,17 +154,15 @@
             gap: 10px;
         }
 
-        /* Tog' silueti grafikasi */
-        .mountain-svg {
+        /* Tog'larning aniq qatlami */
+        .mountain-container {
             position: fixed;
             bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
+            left: 0;
             width: 100%;
-            max-width: 1400px;
-            height: 280px;
             pointer-events: none;
             z-index: 1;
+            line-height: 0;
         }
     </style>
 </head>
@@ -186,8 +171,9 @@
     <div class="header">
         <h1>Xasan Suyunov</h1>
         <div class="divider">
-            <svg width="24" height="14" viewBox="0 0 24 14" fill="currentColor">
-                <path d="M12 1.5L2 13.5H22L12 1.5Z"/>
+            <svg width="24" height="15" viewBox="0 0 24 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 1.5L3 13.5H21L12 1.5Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12 6L9 13.5H15L12 6Z" fill="white" fill-opacity="0.2"/>
             </svg>
         </div>
     </div>
@@ -257,21 +243,23 @@
     </div>
 
     <div class="footer">
-        <span>© Xasan Suyunov</span>
+        <span>© 2026 Xasan Suyunov</span>
         <span>•</span>
         <span>Portfolio</span>
     </div>
 
-    <svg class="mountain-svg" viewBox="0 0 1440 320" preserveAspectRatio="none">
-        <defs>
-            <linearGradient id="m-grad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#050812" stop-opacity="0" />
-                <stop offset="60%" stop-color="#0b1220" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#05080e" stop-opacity="1" />
-            </linearGradient>
-        </defs>
-        <path fill="url(#m-grad)" d="M0,192L48,186.7C96,181,192,171,288,186.7C384,203,480,245,576,245.3C672,245,768,203,864,197.3C960,192,1056,224,1152,229.3C1248,320,1056,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"/>
-    </svg>
+    <!-- Pastki qatlamdagi tog' silueti -->
+    <div class="mountain-container">
+        <svg viewBox="0 0 1440 280" preserveAspectRatio="none" style="width: 100%; height: 280px; display: block;">
+            <defs>
+                <linearGradient id="mtn-gradient" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0b101c" stop-opacity="0.9" />
+                    <stop offset="100%" stop-color="#030509" stop-opacity="1" />
+                </linearGradient>
+            </defs>
+            <path d="M0,280 L0,160 Q200,80 400,200 Q650,40 900,180 Q1200,60 1440,210 L1440,280 Z" fill="url(#mtn-gradient)" />
+        </svg>
+    </div>
 
 </body>
 </html>
