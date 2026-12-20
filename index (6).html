@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xasan Suyunov — Aloqa va Havolalar</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%, #020617 100%);
+            color: #f8fafc;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        canvas#stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 420px;
+            background: rgba(30, 41, 59, 0.75);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 24px;
+            padding: 36px 24px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+        }
+
+        .avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffffff;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.45);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 28px;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #f8fafc;
+            background: rgba(51, 65, 85, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(71, 85, 105, 0.9);
+            border-color: rgba(148, 163, 184, 0.5);
+        }
+
+        .link-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon {
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .badge {
+            font-size: 12px;
+            color: #cbd5e1;
+            opacity: 0.85;
+        }
+
+        .telegram:hover { border-color: #229ED9; }
+        .instagram:hover { border-color: #E1306C; }
+        .github:hover { border-color: #f8fafc; }
+        .whatsapp:hover { border-color: #25D366; }
+        .sms:hover { border-color: #38bdf8; }
+        .call:hover { border-color: #10b981; }
+        .location:hover { border-color: #f59e0b; }
+
+        footer {
+            margin-top: 28px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="stars"></canvas>
+
+    <main class="card">
+        <div class="avatar">XS</div>
+        <h1>Xasan Suyunov</h1>
+        <p class="subtitle">Aloqa ma’lumotlari va ijtimoiy tarmoqlar</p>
+
+        <nav class="links">
+            <a class="link-btn telegram" href="https://t.me/arobii" target="_blank" rel="noopener noreferrer">
+                <span class="link-left"><span class="icon">✈️</span>Telegram</span>
+                <span class="badge">@arobii</span>
+            </a>
+
+            <a class="link-btn instagram" href="https://instagram.com/xasan.suyunv" target="_blank" rel="noopener noreferrer">
+                <span class="link-left"><span class="icon">📸</span>Instagram</span>
+                <span class="badge">@xasan.suyunv</span>
+            </a>
+
+            <a class="link-btn github" href="https://github.com/xasanuud" target="_blank" rel="noopener noreferrer">
+                <span class="link-left"><span class="icon">💻</span>GitHub</span>
+                <span class="badge">@xasanuud</span>
+            </a>
+
+            <a class="link-btn whatsapp" href="https://wa.me/998945239453" target="_blank" rel="noopener noreferrer">
+                <span class="link-left"><span class="icon">💬</span>WhatsApp</span>
+                <span class="badge">+998 94 523 94 53</span>
+            </a>
+
+            <a class="link-btn sms" href="sms:+998945239453">
+                <span class="link-left"><span class="icon">✉️</span>SMS yozish</span>
+                <span class="badge">+998 94 523 94 53</span>
+            </a>
+
+            <a class="link-btn call" href="tel:+998945239453">
+                <span class="link-left"><span class="icon">📞</span>Qo‘ng‘iroq qilish</span>
+                <span class="badge">+03</span>
+            </a>
+
+            <a class="link-btn location" href="https://www.google.com/maps/search/?api=1&query=Qarshi,+Qashqadaryo+viloyati,+Uzbekistan" target="_blank" rel="noopener noreferrer">
+                <span class="link-left"><span class="icon">📍</span>Joylashuv</span>
+                <span class="badge">Qarshi, Qashqadaryo</span>
+            </a>
+        </nav>
+
+        <footer>© 2026 Xasan Suyunov</footer>
+    </main>
+
+    <script>
+        const canvas = document.getElementById("stars");
+        const ctx = canvas.getContext("2d");
+        let stars = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = Array.from({ length: 120 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.6 + 0.3,
+                a: Math.random() * 0.8 + 0.2,
+                d: Math.random() * 0.015 + 0.005
+            }));
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const s of stars) {
+                s.a += s.d;
+                if (s.a > 1 || s.a < 0.15) s.d *= -1;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${s.a.toFixed(2)})`;
+                ctx.fill();
+            }
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        draw();
+    </script>
+</body>
+</html>
